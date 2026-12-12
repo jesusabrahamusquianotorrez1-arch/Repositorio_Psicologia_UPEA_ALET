@@ -3,106 +3,218 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Repositorio Psicología UPEA - ALET</title>
+  <title>Repositorio Digital Psicología - UPEA (ALET)</title>
   <style>
-    :root {
-      --celeste-principal: #0ea5e9;
-      --celeste-oscuro: #0284c7;
-      --celeste-claro: #e0f2fe;
-      --fondo: #f8fafc;
-      --texto: #1e293b;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      margin: 0;
-      background-color: var(--fondo);
-      color: var(--texto);
+      background-color: #f1f5f9;
+      color: #1e293b;
     }
-    header {
-      background: linear-gradient(135deg, #0369a1, var(--celeste-principal), #38bdf8);
+    /* Barra superior oscura institucional */
+    .navbar {
+      background-color: #1e293b;
       color: white;
-      padding: 35px 20px;
-      text-align: center;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 10px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 3px solid #0284c7;
     }
-    .encabezado-logos {
-      max-width: 1050px;
-      margin: 0 auto 20px;
+    .nav-links { display: flex; align-items: center; gap: 20px; font-size: 0.95rem; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 500; }
+    .nav-links a:hover { color: #38bdf8; }
+    .nav-search { display: flex; gap: 5px; }
+    .nav-search input {
+      padding: 6px 12px;
+      border-radius: 4px;
+      border: none;
+      outline: none;
+      font-size: 0.9rem;
+    }
+    .nav-search button {
+      background: #0284c7;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    /* Banner principal estilo institucional */
+    .banner {
+      background: linear-gradient(120deg, #0f172a 0%, #0369a1 55%, #0284c7 100%);
+      color: white;
+      padding: 35px 25px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
-    }
-    .logo-circulo {
-      width: 100px;
-      height: 100px;
-      border-radius: 50%;
-      background: white;
-      padding: 6px;
-      object-fit: contain;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-      flex-shrink: 0;
-    }
-    .titulo-central h1 {
-      margin: 0;
-      font-size: 2rem;
-      letter-spacing: 0.5px;
-    }
-    .titulo-central p {
-      margin: 8px auto 0;
-      max-width: 600px;
-      font-size: 1rem;
-      opacity: 0.95;
-    }
-    .buscador-box {
-      max-width: 600px;
+      gap: 25px;
+      max-width: 1150px;
       margin: 0 auto;
-      display: flex;
-      background: white;
-      border-radius: 50px;
-      padding: 6px 15px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
     }
-    .buscador-box input {
-      border: none;
-      outline: none;
-      width: 100%;
-      padding: 10px;
-      font-size: 1rem;
-      color: var(--texto);
-    }
-    .contenedor { max-width: 1100px; margin: 35px auto; padding: 0 20px; }
-    .titulo-seccion { text-align: center; color: var(--celeste-oscuro); margin-bottom: 25px; font-size: 1.5rem; }
-    .grid-areas {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 20px;
-    }
-    .tarjeta {
-      background: white;
-      border-radius: 14px;
-      padding: 25px 20px;
-      text-align: center;
-      text-decoration: none;
-      color: var(--texto);
-      border: 2px solid transparent;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-      transition: all 0.25s ease;
-    }
-    .tarjeta:hover {
-      transform: translateY(-5px);
-      border-color: var(--celeste-principal);
-      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.2);
-    }
-    .dibujo { font-size: 3rem; margin-bottom: 12px; display: block; }
-    .tarjeta h3 { margin: 8px 0; color: var(--celeste-oscuro); font-size: 1.15rem; }
-    .tarjeta span { font-size: 0.88rem; color: #64748b; }
-    #resultados-busqueda {
-      margin-top: 30px;
+    .banner-wrapper { background: #0f172a; }
+    .logo-box {
+      width: 110px;
+      height: 110px;
       background: white;
       border-radius: 12px;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      flex-shrink: 0;
+    }
+    .logo-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .banner-texto { text-align: center; flex: 1; }
+    .banner-texto h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-shadow: 1px 2px 4px rgba(0,0,0,0.4);
+    }
+    .banner-texto h2 {
+      font-size: 1.25rem;
+      font-weight: 400;
+      margin-top: 6px;
+      color: #bae6fd;
+      letter-spacing: 1px;
+    }
+    .banner-sub {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #e0f2fe;
+      font-weight: 600;
+    }
+
+    /* Franja de ruta (Breadcrumb) */
+    .ruta-bar {
+      background: #003366;
+      color: white;
+      padding: 10px 25px;
+      font-size: 0.9rem;
+    }
+    .ruta-bar span { max-width: 1150px; margin: 0 auto; display: block; }
+
+    /* Contenedor principal de 2 columnas estilo DSpace UPEA */
+    .main-container {
+      max-width: 1150px;
+      margin: 25px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 25px;
+    }
+    .caja-info {
+      background: #e2e8f0;
+      border: 1px solid #cbd5e1;
+      padding: 22px;
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .caja-info p {
+      font-style: italic;
+      line-height: 1.6;
+      color: #334155;
+      font-size: 0.98rem;
+      margin-bottom: 20px;
+    }
+    .btn-listar {
+      background: #29b6f6;
+      color: white;
+      text-align: center;
+      padding: 12px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      display: block;
+      transition: background 0.2s;
+    }
+    .btn-listar:hover { background: #0284c7; }
+
+    /* Bloque derecho azul marino (Buscador + Publicaciones recientes) */
+    .caja-azul {
+      background: #003366;
+      color: white;
+      padding: 25px;
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .search-row { display: flex; gap: 8px; margin-bottom: 25px; }
+    .search-row input {
+      flex: 1;
+      padding: 12px 15px;
+      border: none;
+      border-radius: 4px;
+      font-size: 1rem;
+      outline: none;
+    }
+    .search-row button {
+      background: #1e293b;
+      color: white;
+      border: 1px solid #475569;
+      padding: 0 20px;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .recientes-box { text-align: center; padding: 10px 0; }
+    .recientes-box h3 {
+      font-size: 1.1rem;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+      color: #e0f2fe;
+    }
+    .reciente-titulo {
+      font-size: 0.98rem;
+      font-weight: 500;
+      margin-bottom: 14px;
+      min-height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-ver-contenido {
+      background: #4caf50;
+      color: white;
+      text-decoration: none;
+      padding: 8px 18px;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: inline-block;
+    }
+    .btn-ver-contenido:hover { background: #388e3c; }
+    .dots { margin-top: 16px; display: flex; justify-content: center; gap: 6px; }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.4);
+      cursor: pointer;
+    }
+    .dot.active { background: white; }
+
+    /* Resultados de búsqueda y Comunidades/Áreas */
+    .seccion-full {
+      max-width: 1150px;
+      margin: 25px auto;
+      padding: 0 20px;
+    }
+    #resultados-busqueda {
+      background: white;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
       padding: 20px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      margin-bottom: 25px;
       display: none;
     }
     .item-archivo {
@@ -113,141 +225,120 @@
       border-bottom: 1px solid #e2e8f0;
     }
     .item-archivo:last-child { border-bottom: none; }
-    .btn-descargar {
-      background: var(--celeste-principal);
+    .titulo-comunidades {
+      background: #1e293b;
       color: white;
-      text-decoration: none;
-      padding: 7px 14px;
-      border-radius: 6px;
-      font-size: 0.85rem;
-      font-weight: bold;
+      padding: 12px 18px;
+      border-radius: 4px 4px 0 0;
+      font-size: 1.1rem;
     }
-    .btn-descargar:hover { background: var(--celeste-oscuro); }
+    .grid-areas {
+      background: white;
+      border: 1px solid #cbd5e1;
+      border-top: none;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .tarjeta {
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #0284c7;
+      border-radius: 6px;
+      padding: 16px;
+      text-decoration: none;
+      color: #1e293b;
+      background: #f8fafc;
+      transition: all 0.2s;
+    }
+    .tarjeta:hover {
+      background: #e0f2fe;
+      transform: translateY(-2px);
+    }
+    .tarjeta h4 { color: #003366; margin-bottom: 5px; font-size: 1.05rem; }
+    .tarjeta span { font-size: 0.85rem; color: #475569; }
+
     footer {
+      background: #1e293b;
+      color: #cbd5e1;
       text-align: center;
-      padding: 25px;
-      margin-top: 50px;
-      background: var(--celeste-claro);
-      color: var(--celeste-oscuro);
+      padding: 20px;
+      margin-top: 40px;
       font-size: 0.9rem;
     }
-    @media (max-width: 700px) {
-      .encabezado-logos { flex-direction: column; }
-      .logo-circulo { width: 85px; height: 85px; }
+    @media (max-width: 800px) {
+      .main-container { grid-template-columns: 1fr; }
+      .banner { flex-direction: column; text-align: center; }
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="encabezado-logos">
-      <img src="./logo%20upea.jpeg" alt="Logo Psicología UPEA" class="logo-circulo">
-      <div class="titulo-central">
-        <h1>Repositorio Digital de Psicología - UPEA (ALET)</h1>
-        <p>Acceso abierto a textos académicos, instrumentos psicométricos, tesis, monografías y software para la comunidad estudiantil.</p>
+  <!-- Barra superior -->
+  <nav class="navbar">
+    <div class="nav-links">
+      <a href="#">🏠 Página de inicio</a>
+      <a href="#comunidades">📂 Listar Áreas ▾</a>
+      <a href="https://github.com" target="_blank">⚙️ Repositorio GitHub</a>
+    </div>
+    <div class="nav-search">
+      <input type="text" id="navInput" placeholder="Buscar en Repositorio...">
+      <button onclick="buscarDesdeNav()">🔍</button>
+    </div>
+  </nav>
+
+  <!-- Banner Institucional -->
+  <div class="banner-wrapper">
+    <div class="banner">
+      <div class="logo-box">
+        <img src="./logo%20upea.jpeg" alt="Logo Carrera Psicología UPEA">
       </div>
-      <img src="./Logo%20de%20frente.jpeg" alt="Sello Personal ALET" class="logo-circulo">
-    </div>
-    <div class="buscador-box">
-      <input type="text" id="inputBuscador" placeholder="🔍 Buscar documentos, pruebas (ej. WISC, Clínica, Tesis)...">
-    </div>
-  </header>
-
-  <div class="contenedor">
-    <div id="resultados-busqueda"></div>
-
-    <h2 class="titulo-seccion">📂 Explora por Área de Especialidad</h2>
-    <div class="grid-areas">
-      <a class="tarjeta" href="https://github.com" target="_blank">
-        <span class="dibujo">🩺</span>
-        <h3>Psicología Clínica</h3>
-        <span>Diagnóstico, psicopatología y terapia</span>
-      </a>
-      <a class="tarjeta" href="https://github.com" target="_blank">
-        <span class="dibujo">🎓</span>
-        <h3>Psicología Educativa</h3>
-        <span>Aprendizaje, orientación e instrumentos</span>
-      </a>
-      <a class="tarjeta" href="https://github.com" target="_blank">
-        <span class="dibujo">🏢</span>
-        <h3>Psicología Organizacional</h3>
-        <span>Talento humano, selección y clima laboral</span>
-      </a>
-      <a class="tarjeta" href="https://github.com" target="_blank">
-        <span class="dibujo">⚖️</span>
-        <h3>Psicología Forense</h3>
-        <span>Peritajes, psicología jurídica y legal</span>
-      </a>
-      <a class="tarjeta" href="https://github.com" target="_blank">
-        <span class="dibujo">🤝</span>
-        <h3>Psicología Social</h3>
-        <span>Intervención comunitaria y grupos</span>
-      </a>
-      <a class="tarjeta" href="https://github.com" target="_blank">
-        <span class="dibujo">🔄</span>
-        <h3>Psicología Sistémica</h3>
-        <span>Terapia familiar, pareja y sistemas</span>
-      </a>
-      <a class="tarjeta" href="https://github.com" target="_blank">
-        <span class="dibujo">🔬</span>
-        <h3>Metodología de la Investigación</h3>
-        <span>Tesis, monografías, SPSS y normas APA</span>
-      </a>
+      <div class="banner-texto">
+        <h1>Repositorio Digital de Psicología</h1>
+        <h2>UNIVERSIDAD PÚBLICA DE EL ALTO • SELLO ALET</h2>
+        <div class="banner-sub">repositorio-psicologia-upea-alet</div>
+      </div>
+      <div class="logo-box">
+        <img src="./Logo%20de%20frente.jpeg" alt="Logo Personal ALET">
+      </div>
     </div>
   </div>
 
-  <footer>
-    Repositorio Estudiantil Colaborativo • Carrera de Psicología - UPEA (ALET)
-  </footer>
+  <!-- Barra de ubicación -->
+  <div class="ruta-bar">
+    <span>Repositorio Digital Psicología UPEA - ALET / Inicio</span>
+  </div>
 
-  <script>
-    const usuario = "jesusabrahamusquianotorrez1-arch";
-    const repo = "Repositorio_Psicologia_UPEA_ALET";
-    let todosLosArchivos = [];
+  <!-- Bloque principal de 2 columnas -->
+  <div class="main-container">
+    <div class="caja-info">
+      <p>
+        El <strong>"Repositorio Digital de Psicología - UPEA (ALET)"</strong> es un servicio gratuito y de acceso abierto a textos académicos, instrumentos psicométricos, investigaciones, tesis, monografías y software de la carrera de Psicología, difundidos como aporte estudiantil e institucional.
+      </p>
+      <a href="#comunidades" class="btn-listar">Listar Áreas / Colecciones</a>
+    </div>
 
-    fetch(`https://github.com{usuario}/${repo}/git/trees/main?recursive=1`)
-      .then(res => res.json())
-      .then(data => {
-        if (data.tree) {
-          todosLosArchivos = data.tree.filter(item =>
-            item.type === "blob" &&
-            !item.path.endsWith("README.md") &&
-            item.path !== "index.html" &&
-            !item.path.match(/\.(png|jpg|jpeg|gif|svg)$/i)
-          );
-        }
-      });
+    <div class="caja-azul">
+      <div class="search-row">
+        <input type="text" id="inputBuscador" placeholder="Buscar en el Repositorio de Psicología...">
+        <button onclick="ejecutarBusqueda()">🔍 BUSCAR</button>
+      </div>
 
-    const input = document.getElementById("inputBuscador");
-    const contenedorResultados = document.getElementById("resultados-busqueda");
+      <div class="recientes-box">
+        <h3>PUBLICACIONES RECIENTES</h3>
+        <div class="reciente-titulo" id="tituloReciente">Cargando documentos recientes...</div>
+        <a href="#comunidades" target="_blank" id="btnReciente" class="btn-ver-contenido">ver contenido</a>
+        <div class="dots" id="dotsContainer"></div>
+      </div>
+    </div>
+  </div>
 
-    input.addEventListener("input", function() {
-      const texto = this.value.toLowerCase().trim();
-      if (texto.length < 2) {
-        contenedorResultados.style.display = "none";
-        return;
-      }
-      const filtrados = todosLosArchivos.filter(f => f.path.toLowerCase().includes(texto));
-      contenedorResultados.style.display = "block";
-      if (filtrados.length === 0) {
-        contenedorResultados.innerHTML = "<p>No se encontraron archivos con ese nombre.</p>";
-        return;
-      }
-      contenedorResultados.innerHTML = `<h3>📄 Resultados encontrados (${filtrados.length})</h3>` + filtrados.map(archivo => {
-        const nombreLimpio = archivo.path.split("/").pop();
-        const carpeta = archivo.path.split("/")[0].replace(/_/g, " ");
-        const urlDescarga = `https://github.com{usuario}/${repo}/blob/main/${encodeURI(archivo.path)}`;
-        return `
-          <div class="item-archivo">
-            <div>
-              <strong>${nombreLimpio}</strong><br>
-              <small style="color:#64748b;">📁 Área: ${carpeta}</small>
-            </div>
-            <a class="btn-descargar" href="${urlDescarga}" target="_blank">Ver / Descargar</a>
-          </div>
-        `;
-      }).join("");
-    });
-  </script>
-</body>
-</html>
+  <!-- Resultados de búsqueda y listado de Áreas -->
+  <div class="seccion-full">
+    <div id="resultados-busqueda"></div>
+
+    <div id="comunidades">
+      <div class="titulo-comunidades">📚 Comunidades y Áreas de Especialidad</div>
+      <div class="grid-areas">
+        <a class="tarjeta" href="https://github.com" target="_blank">
+          <h4>🩺 Psicología Clínica</h4>
