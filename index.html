@@ -207,7 +207,8 @@ const apiUrl = "https://" + "api" + ".github." + "com/repos/" + u + "/" + r + "/
 
     fetch(apiUrl).then(res => res.json()).then(data => {
       if (data.tree) {
-        archivos = data.tree.filter(i => i.type === "blob" && !i.path.endsWith("README.md") && i.path !== "index.html" && !i.path.match(/\.(png|jpg|jpeg|gif|svg)$/i));
+                archivos = data.tree.filter(i => i.type === "blob" && i.path !== "index.html" && i.path !== "README.md" && !i.path.match(/\.(png|jpg|jpeg|gif|svg)$/i));
+
         document.getElementById("totalArchivosCount").textContent = archivos.length;
         renderTarjetas(archivos);
         iniciarCarrusel();
