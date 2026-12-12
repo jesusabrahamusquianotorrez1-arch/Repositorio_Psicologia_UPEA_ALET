@@ -249,6 +249,58 @@ const apiUrl = ["https:/", "https://github.com", "repos", u, r, "git/trees/main?
     mIn.addEventListener("input", ejecutarBusqueda);
     function buscarArriba() { mIn.value = document.getElementById("topSearchInput").value; ejecutarBusqueda(); rDiv.scrollIntoView({ behavior: "smooth" }); }
     function filtrarRapido(p) { mIn.value = p; ejecutarBusqueda(); rDiv.scrollIntoView({ behavior: "smooth" }); }
+        const s = document.createElement("style");
+    s.textContent = ".sub-row{position:relative;z-index:2;background:#fff;border-radius:4px;padding:15px 20px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:15px;box-shadow:0 3px 8px rgba(0,0,0,.25);cursor:pointer;transition:.2s}.sub-row:hover{transform:translateX(4px);background:#f8fafc}.sub-logo{width:60px;height:60px;object-fit:contain}.sub-name{flex:1;font-size:1.1rem;font-weight:600;color:#334155;text-transform:uppercase}.sub-pill{background:#8e969e;color:#fff;font-weight:700;font-size:.8rem;padding:4px 12px;border-radius:14px}.btn-back{position:relative;z-index:2;background:#003b73;color:#fff;border:none;padding:8px 15px;border-radius:4px;font-weight:600;cursor:pointer;margin-bottom:15px}";
+    document.head.appendChild(s);
+
+    function verInicio() {
+      document.querySelector(".comunidades-title").textContent = "COMUNIDADES EN EL REPOSITORIO";
+      const back = document.getElementById("btnBackUpea");
+      if (back) back.remove();
+      const g = document.getElementById("cardsGrid");
+      g.style.display = "grid";
+      renderTarjetas(archivos);
+    }
+
+    function abrirCarpeta(ruta, titulo) {
+      const box = document.getElementById("comunidades");
+      document.querySelector(".comunidades-title").textContent = "SUBCOMUNIDADES DENTRO DE " + titulo;
+      let back = document.getElementById("btnBackUpea");
+      if (!back) {
+        back = document.createElement("button");
+        back.id = "btnBackUpea";
+        back.className = "btn-back";
+        box.insertBefore(back, document.querySelector(".comunidades-title"));
+      }
+      const padre = ruta.includes("/") ? ruta.substring(0, ruta.lastIndexOf("/")) : "";
+      back.textContent = padre ? "⬅ Volver atrás" : "⬅ Volver a Comunidades";
+      back.onclick = () => padre ? abrirCarpeta(padre, padre.split("/").pop().replace(/_/g, " ")) : verInicio();
+
+      const items = archivos.filter(x => x.path.startsWith(ruta + "/"));
+      const subs = {}, files = [];
+      items.forEach(it => {
+        const rest = it.path.slice(ruta.length + 1);
+        if (rest.includes("/")) { const k = rest.split("/")[0]; subs[k] = (subs[k] || 0) + 1; }
+        else files.push(it);
+      });
+
+      const g = document.getElementById("cardsGrid");
+      g.style.display = "block";
+      let h = Object.keys(subs).map(k => '<div class="sub-row" onclick="abrirCarpeta(\'' + ruta + '/' + k + '\',\'' + k.replace(/_/g, " ") + '\')"><img src="./logo%20upea.jpeg" class="sub-logo"><div class="sub-name">' + k.replace(/_/g, " ") + '</div><div class="sub-pill">TOTAL: ' + subs[k] + ' ÍTEMS!</div></div>').join("");
+      h += files.map(f => '<div class="sub-row" onclick="window.open(\'' + repoUrl + '/blob/main/' + encodeURI(f.path) + '\',\'_blank\')"><img src="./logo%20upea.jpeg" class="sub-logo"><div class="sub-name">' + f.path.split("/").pop() + '</div><span class="btn-green">ver contenido</span></div>').join("");
+      g.innerHTML = h || '<div class="sub-row"><div class="sub-name">Aún no hay archivos en esta carpeta</div></div>';
+    }
+
+    document.addEventListener("click", function(e) {
+      const card = e.target.closest(".upea-card");
+      if (card) {
+        e.preventDefault();
+        const carpeta = card.getAttribute("href").split("/tree/main/")[1];
+        const nombre = card.querySelector("h4").textContent;
+        abrirCarpeta(carpeta, nombre);
+      }
+    }, true);
+
   </script>
 </body>
 </html>
