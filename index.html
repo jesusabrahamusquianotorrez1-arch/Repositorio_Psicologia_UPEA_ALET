@@ -8,7 +8,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #d9dde2; color: #212529; }
     .top-nav { background: #22252a; color: #fff; border-bottom: 3px solid #990000; padding: 8px 20px; }
-    .top-nav-inner { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .top-nav-inner { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
     .nav-left { display: flex; align-items: center; gap: 16px; font-size: 0.9rem; }
     .nav-left img { width: 28px; height: 28px; border-radius: 50%; background: #fff; object-fit: contain; }
     .nav-left a { color: #e2e8f0; text-decoration: none; font-weight: 500; }
@@ -36,12 +36,12 @@
     .search-bar-box button { background: #22252a; color: #fff; border: 1px solid #495057; padding: 0 18px; border-radius: 4px; font-weight: 600; cursor: pointer; }
     .recent-section { text-align: center; }
     .recent-section h3 { font-size: 1.08rem; margin-bottom: 10px; }
-    .recent-item-title { font-size: 0.93rem; text-transform: uppercase; min-height: 40px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; color: #f1f5f9; }
+    .recent-item-title { font-size: 0.93rem; text-transform: uppercase; min-height: 40px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
     .btn-green { display: inline-block; background: #4caf50; color: #fff; text-decoration: none; padding: 7px 16px; border-radius: 4px; font-size: 0.88rem; font-weight: 600; }
     .carousel-dots { margin-top: 14px; display: flex; justify-content: center; gap: 6px; }
     .dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,0.35); cursor: pointer; }
     .dot.active { background: #fff; }
-    .bottom-layout { max-width: 1180px; margin: 25px auto; padding: 0 20px; display: grid; grid-template-columns: 3fr 1fr; gap: 22px; align-items: start; }
+        .bottom-layout { max-width: 1180px; margin: 25px auto; padding: 0 20px; display: grid; grid-template-columns: 3fr 1fr; gap: 22px; align-items: start; }
     #resultados-busqueda { grid-column: 1 / -1; background: #fff; border: 1px solid #ced4da; border-radius: 4px; padding: 20px; display: none; }
     .result-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 8px; border-bottom: 1px solid #e9ecef; }
     .comunidades-box { position: relative; background: linear-gradient(180deg, #b0b5bc, #5a6068); border-radius: 6px; padding: 22px; overflow: hidden; }
@@ -111,3 +111,109 @@
       </div>
     </div>
   </div>
+
+  <div class="bottom-layout">
+    <div id="resultados-busqueda"></div>
+    <div class="comunidades-box" id="comunidades">
+      <div class="comunidades-watermark"></div>
+      <div class="comunidades-title">COMUNIDADES EN EL REPOSITORIO</div>
+      <div class="cards-grid" id="cardsGrid"></div>
+    </div>
+    <aside class="sidebar">
+      <h3>Otras opciones relacionadas</h3>
+      <div class="side-group">
+        <div class="side-header">Filtros Rápidos</div>
+        <div class="side-item" onclick="filtrarRapido('WISC')"><span>PRUEBAS / WISC</span><span class="side-count">Ver</span></div>
+        <div class="side-item" onclick="filtrarRapido('Clinica')"><span>CLÍNICA</span><span class="side-count">Área</span></div>
+        <div class="side-item" onclick="filtrarRapido('Educativa')"><span>EDUCATIVA</span><span class="side-count">Área</span></div>
+        <div class="side-item" onclick="filtrarRapido('Organizacional')"><span>ORGANIZACIONAL</span><span class="side-count">Área</span></div>
+        <div class="side-item" onclick="filtrarRapido('Forense')"><span>FORENSE</span><span class="side-count">Área</span></div>
+        <div class="side-item" onclick="filtrarRapido('Social')"><span>SOCIAL</span><span class="side-count">Área</span></div>
+        <div class="side-item" onclick="filtrarRapido('Sistemica')"><span>SISTÉMICA</span><span class="side-count">Área</span></div>
+        <div class="side-item" onclick="filtrarRapido('Investigacion')"><span>METODOLOGÍA</span><span class="side-count">Área</span></div>
+      </div>
+      <div class="side-group">
+        <div class="side-header">Estado del Repositorio</div>
+        <div class="side-item"><span>Acceso Abierto</span><span class="side-count">100%</span></div>
+        <div class="side-item"><span>Archivos Indexados</span><span class="side-count" id="totalArchivosCount">0</span></div>
+      </div>
+    </aside>
+  </div>
+
+  <footer>Repositorio Institucional • Carrera de Psicología - Universidad Pública de El Alto (UPEA) • Sello ALET</footer>
+
+  <script>
+    const u = "jesusabrahamusquianotorrez1-arch";
+    const r = "Repositorio_Psicologia_UPEA_ALET";
+    const repoUrl = "https://github.com" + u + "/" + r;
+    const apiUrl = "https://github.com" + u + "/" + r + "/git/trees/main?recursive=1";
+
+    const areas = [
+      { carpeta: "Psicologia_Clinica", nombre: "ÁREA PSICOLOGÍA CLÍNICA", icono: "🩺" },
+      { carpeta: "Psicologia_Educativa", nombre: "ÁREA PSICOLOGÍA EDUCATIVA", icono: "🎓" },
+      { carpeta: "Psicologia_Organizacional", nombre: "ÁREA PSICOLOGÍA ORGANIZACIONAL", icono: "🏢" },
+      { carpeta: "Psicologia_Forense", nombre: "ÁREA PSICOLOGÍA FORENSE", icono: "⚖️" },
+      { carpeta: "Psicologia_Social", nombre: "ÁREA PSICOLOGÍA SOCIAL", icono: "🤝" },
+      { carpeta: "Psicologia_Sistemica", nombre: "ÁREA PSICOLOGÍA SISTÉMICA", icono: "🔄" },
+      { carpeta: "-Metodologia_de_la_Investigacion", nombre: "ÁREA METODOLOGÍA DE LA INVESTIGACIÓN", icono: "🔬" }
+    ];
+
+    function renderTarjetas(lista) {
+      document.getElementById("cardsGrid").innerHTML = areas.map(a => {
+        const n = lista.filter(x => x.path.startsWith(a.carpeta + "/")).length;
+        return '<a class="upea-card" href="' + repoUrl + '/tree/main/' + a.carpeta + '" target="_blank"><div class="card-emblem">' + a.icono + '</div><h4>' + a.nombre + '</h4><div class="card-badge">N° de Archivos: ' + n + '</div></a>';
+      }).join("");
+    }
+    renderTarjetas([]);
+
+    let archivos = [];
+    let idx = 0;
+
+    fetch(apiUrl).then(res => res.json()).then(data => {
+      if (data.tree) {
+        archivos = data.tree.filter(i => i.type === "blob" && !i.path.endsWith("README.md") && i.path !== "index.html" && !i.path.match(/\.(png|jpg|jpeg|gif|svg)$/i));
+        document.getElementById("totalArchivosCount").textContent = archivos.length;
+        renderTarjetas(archivos);
+        iniciarCarrusel();
+      }
+    });
+
+    function iniciarCarrusel() {
+      const rec = archivos.slice(-8).reverse();
+      if (!rec.length) return;
+      const tEl = document.getElementById("recentTitle");
+      const bEl = document.getElementById("recentBtn");
+      document.getElementById("dotsBox").innerHTML = rec.map((_, i) => '<span class="dot ' + (i === 0 ? 'active' : '') + '" onclick="verSlide(' + i + ')"></span>').join("");
+      window.verSlide = function(i) {
+        idx = i;
+        tEl.textContent = rec[i].path.split("/").pop().replace(/\.[^/.]+$/, "");
+        bEl.href = repoUrl + "/blob/main/" + encodeURI(rec[i].path);
+        bEl.target = "_blank";
+        document.querySelectorAll(".dot").forEach((d, k) => d.classList.toggle("active", k === i));
+      };
+      verSlide(0);
+      setInterval(() => verSlide((idx + 1) % rec.length), 4500);
+    }
+
+    const mIn = document.getElementById("mainSearchInput");
+    const rDiv = document.getElementById("resultados-busqueda");
+
+    function ejecutarBusqueda() {
+      const q = mIn.value.toLowerCase().trim();
+      if (q.length < 2) { rDiv.style.display = "none"; return; }
+      const enc = archivos.filter(f => f.path.toLowerCase().includes(q));
+      rDiv.style.display = "block";
+      if (!enc.length) { rDiv.innerHTML = "<p>No se encontraron documentos con ese término.</p>"; return; }
+      rDiv.innerHTML = '<h3 style="margin-bottom:12px;color:#003366;">📄 Resultados encontrados (' + enc.length + ')</h3>' + enc.map(f => {
+        const nom = f.path.split("/").pop();
+        const area = f.path.split("/")[0].replace(/_/g, " ");
+        const link = repoUrl + "/blob/main/" + encodeURI(f.path);
+        return '<div class="result-row"><div><strong>' + nom + '</strong><br><small style="color:#6c757d;">📁 Comunidad/Área: ' + area + '</small></div><a class="btn-green" href="' + link + '" target="_blank">ver contenido</a></div>';
+      }).join("");
+    }
+    mIn.addEventListener("input", ejecutarBusqueda);
+    function buscarArriba() { mIn.value = document.getElementById("topSearchInput").value; ejecutarBusqueda(); rDiv.scrollIntoView({ behavior: "smooth" }); }
+    function filtrarRapido(p) { mIn.value = p; ejecutarBusqueda(); rDiv.scrollIntoView({ behavior: "smooth" }); }
+  </script>
+</body>
+</html>
