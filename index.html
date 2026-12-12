@@ -21,19 +21,37 @@
     header {
       background: linear-gradient(135deg, #0369a1, var(--celeste-principal), #38bdf8);
       color: white;
-      padding: 40px 20px;
+      padding: 35px 20px;
       text-align: center;
       box-shadow: 0 4px 12px rgba(0,0,0,0.1);
     }
-    header h1 {
+    .encabezado-logos {
+      max-width: 1050px;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .logo-circulo {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: white;
+      padding: 6px;
+      object-fit: contain;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      flex-shrink: 0;
+    }
+    .titulo-central h1 {
       margin: 0;
-      font-size: 2.2rem;
+      font-size: 2rem;
       letter-spacing: 0.5px;
     }
-    header p {
-      margin: 10px auto 25px;
-      max-width: 650px;
-      font-size: 1.05rem;
+    .titulo-central p {
+      margin: 8px auto 0;
+      max-width: 600px;
+      font-size: 1rem;
       opacity: 0.95;
     }
     .buscador-box {
@@ -53,17 +71,8 @@
       font-size: 1rem;
       color: var(--texto);
     }
-    .contenedor {
-      max-width: 1100px;
-      margin: 35px auto;
-      padding: 0 20px;
-    }
-    .titulo-seccion {
-      text-align: center;
-      color: var(--celeste-oscuro);
-      margin-bottom: 25px;
-      font-size: 1.5rem;
-    }
+    .contenedor { max-width: 1100px; margin: 35px auto; padding: 0 20px; }
+    .titulo-seccion { text-align: center; color: var(--celeste-oscuro); margin-bottom: 25px; font-size: 1.5rem; }
     .grid-areas {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -85,20 +94,9 @@
       border-color: var(--celeste-principal);
       box-shadow: 0 8px 20px rgba(14, 165, 233, 0.2);
     }
-    .dibujo {
-      font-size: 3rem;
-      margin-bottom: 12px;
-      display: block;
-    }
-    .tarjeta h3 {
-      margin: 8px 0;
-      color: var(--celeste-oscuro);
-      font-size: 1.15rem;
-    }
-    .tarjeta span {
-      font-size: 0.88rem;
-      color: #64748b;
-    }
+    .dibujo { font-size: 3rem; margin-bottom: 12px; display: block; }
+    .tarjeta h3 { margin: 8px 0; color: var(--celeste-oscuro); font-size: 1.15rem; }
+    .tarjeta span { font-size: 0.88rem; color: #64748b; }
     #resultados-busqueda {
       margin-top: 30px;
       background: white;
@@ -133,13 +131,23 @@
       color: var(--celeste-oscuro);
       font-size: 0.9rem;
     }
+    @media (max-width: 700px) {
+      .encabezado-logos { flex-direction: column; }
+      .logo-circulo { width: 85px; height: 85px; }
+    }
   </style>
 </head>
 <body>
 
   <header>
-    <h1>🧠 Repositorio Digital de Psicología - UPEA (ALET)</h1>
-    <p>Acceso abierto a textos académicos, instrumentos psicométricos, tesis, monografías y software para la comunidad estudiantil.</p>
+    <div class="encabezado-logos">
+      <img src="./logo%20upea.jpeg" alt="Logo Psicología UPEA" class="logo-circulo">
+      <div class="titulo-central">
+        <h1>Repositorio Digital de Psicología - UPEA (ALET)</h1>
+        <p>Acceso abierto a textos académicos, instrumentos psicométricos, tesis, monografías y software para la comunidad estudiantil.</p>
+      </div>
+      <img src="./Logo%20de%20frente.jpeg" alt="Sello Personal ALET" class="logo-circulo">
+    </div>
     <div class="buscador-box">
       <input type="text" id="inputBuscador" placeholder="🔍 Buscar documentos, pruebas (ej. WISC, Clínica, Tesis)...">
     </div>
@@ -149,7 +157,7 @@
     <div id="resultados-busqueda"></div>
 
     <h2 class="titulo-seccion">📂 Explora por Área de Especialidad</h2>
-    <div class="grid-areas" id="gridAreas">
+    <div class="grid-areas">
       <a class="tarjeta" href="https://github.com" target="_blank">
         <span class="dibujo">🩺</span>
         <h3>Psicología Clínica</h3>
@@ -201,7 +209,12 @@
       .then(res => res.json())
       .then(data => {
         if (data.tree) {
-          todosLosArchivos = data.tree.filter(item => item.type === "blob" && !item.path.endsWith("README.md") && item.path !== "index.html");
+          todosLosArchivos = data.tree.filter(item =>
+            item.type === "blob" &&
+            !item.path.endsWith("README.md") &&
+            item.path !== "index.html" &&
+            !item.path.match(/\.(png|jpg|jpeg|gif|svg)$/i)
+          );
         }
       });
 
