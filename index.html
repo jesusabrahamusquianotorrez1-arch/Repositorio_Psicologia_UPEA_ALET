@@ -6,381 +6,108 @@
   <title>Repositorio Institucional Psicología - UPEA (ALET)</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background-color: #d9dde2;
-      color: #212529;
-    }
-
-    /* 1. Barra superior oscura con borde rojo UPEA */
-    .top-nav {
-      background-color: #22252a;
-      color: #ffffff;
-      border-bottom: 3px solid #990000;
-      padding: 8px 20px;
-    }
-    .top-nav-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .nav-left {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      font-size: 0.9rem;
-    }
-    .nav-left img {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: #fff;
-      object-fit: contain;
-    }
-    .nav-left a {
-      color: #e2e8f0;
-      text-decoration: none;
-      font-weight: 500;
-    }
-    .nav-left a:hover { color: #38bdf8; }
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .nav-right input {
-      padding: 5px 10px;
-      border-radius: 3px;
-      border: 1px solid #475569;
-      font-size: 0.85rem;
-      outline: none;
-    }
-    .nav-right button {
-      background: #003b73;
-      color: white;
-      border: 1px solid #475569;
-      padding: 5px 10px;
-      border-radius: 3px;
-      cursor: pointer;
-    }
-
-    /* 2. Banner Principal con Escudo UPEA sombreado */
-    .hero-wrapper {
-      position: relative;
-      background: linear-gradient(120deg, #16181d 0%, #232730 50%, #0d1b2a 100%);
-      border-bottom: 4px solid #8b0000;
-      overflow: hidden;
-    }
-    .hero-watermark {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 270px;
-      height: 270px;
-      background: url('./logo%20de%20la%20universidad%20publica%20de%20el%20alto.png') center/contain no-repeat;
-      opacity: 0.16;
-      pointer-events: none;
-    }
-    .hero-banner {
-      position: relative;
-      z-index: 2;
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 28px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      color: white;
-    }
-    .logo-frame {
-      width: 110px;
-      height: 110px;
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 7px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.45);
-      flex-shrink: 0;
-    }
+    body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #d9dde2; color: #212529; }
+    .top-nav { background: #22252a; color: #fff; border-bottom: 3px solid #990000; padding: 8px 20px; }
+    .top-nav-inner { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .nav-left { display: flex; align-items: center; gap: 16px; font-size: 0.9rem; }
+    .nav-left img { width: 28px; height: 28px; border-radius: 50%; background: #fff; object-fit: contain; }
+    .nav-left a { color: #e2e8f0; text-decoration: none; font-weight: 500; }
+    .nav-right { display: flex; gap: 6px; }
+    .nav-right input { padding: 5px 10px; border-radius: 3px; border: 1px solid #475569; font-size: 0.85rem; }
+    .nav-right button { background: #003b73; color: #fff; border: 1px solid #475569; padding: 5px 10px; border-radius: 3px; cursor: pointer; }
+    .hero-wrapper { position: relative; background: linear-gradient(120deg, #16181d, #232730 50%, #0d1b2a); border-bottom: 4px solid #8b0000; overflow: hidden; }
+    .hero-watermark { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 270px; height: 270px; background: url('./logo%20de%20la%20universidad%20publica%20de%20el%20alto.png') center/contain no-repeat; opacity: 0.16; pointer-events: none; }
+    .hero-banner { position: relative; z-index: 2; max-width: 1180px; margin: 0 auto; padding: 28px 20px; display: flex; align-items: center; justify-content: space-between; gap: 20px; color: #fff; }
+    .logo-frame { width: 110px; height: 110px; background: #fff; border-radius: 12px; padding: 7px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(0,0,0,0.45); flex-shrink: 0; }
     .logo-frame img { max-width: 100%; max-height: 100%; object-fit: contain; }
     .hero-titles { flex: 1; text-align: center; }
-    .hero-titles h1 {
-      font-size: 2.35rem;
-      font-weight: 700;
-      text-shadow: 2px 2px 5px rgba(0,0,0,0.7);
-    }
-    .hero-titles h2 {
-      font-size: 1.2rem;
-      font-weight: 600;
-      letter-spacing: 1.5px;
-      margin-top: 5px;
-      color: #f8fafc;
-    }
-    .hero-domain {
-      margin-top: 8px;
-      font-size: 0.92rem;
-      color: #7dd3fc;
-      font-weight: 600;
-    }
-
-    /* 3. Franja azul de ruta */
-    .breadcrumb-bar {
-      background-color: #003b73;
-      color: #ffffff;
-      padding: 9px 20px;
-      font-size: 0.9rem;
-    }
+    .hero-titles h1 { font-size: 2.3rem; font-weight: 700; text-shadow: 2px 2px 5px rgba(0,0,0,0.7); }
+    .hero-titles h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: 1.5px; margin-top: 5px; }
+    .hero-domain { margin-top: 8px; font-size: 0.92rem; color: #7dd3fc; font-weight: 600; }
+    .breadcrumb-bar { background: #003b73; color: #fff; padding: 9px 20px; font-size: 0.9rem; }
     .breadcrumb-inner { max-width: 1180px; margin: 0 auto; }
-
-    /* 4. Bloque superior de 2 columnas (Gris izquierda + Azul marino derecha) */
-    .top-grid {
-      max-width: 1180px;
-      margin: 20px auto;
-      padding: 0 20px;
-      display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 20px;
-    }
-    .left-panel {
-      background-color: #eceff1;
-      border: 1px solid #cfd8dc;
-      padding: 20px;
-      border-radius: 4px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .left-panel p {
-      font-style: italic;
-      font-size: 0.96rem;
-      line-height: 1.55;
-      color: #333333;
-      margin-bottom: 18px;
-    }
-    .btn-comunidades {
-      display: block;
-      width: 100%;
-      background-color: #29b6f6;
-      color: #ffffff;
-      text-align: center;
-      padding: 11px;
-      border-radius: 4px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.96rem;
-    }
-    .btn-comunidades:hover { background-color: #0288d1; }
-
-    .right-panel {
-      background-color: #003366;
-      color: #ffffff;
-      padding: 22px;
-      border-radius: 4px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
+    .top-grid { max-width: 1180px; margin: 20px auto; padding: 0 20px; display: grid; grid-template-columns: 1fr 1.2fr; gap: 20px; }
+    .left-panel { background: #eceff1; border: 1px solid #cfd8dc; padding: 20px; border-radius: 4px; display: flex; flex-direction: column; justify-content: space-between; }
+    .left-panel p { font-style: italic; font-size: 0.96rem; line-height: 1.55; color: #333; margin-bottom: 18px; }
+    .btn-comunidades { display: block; width: 100%; background: #29b6f6; color: #fff; text-align: center; padding: 11px; border-radius: 4px; text-decoration: none; font-weight: 600; }
+    .right-panel { background: #003366; color: #fff; padding: 22px; border-radius: 4px; display: flex; flex-direction: column; justify-content: space-between; }
     .search-bar-box { display: flex; gap: 8px; margin-bottom: 20px; }
-    .search-bar-box input {
-      flex: 1;
-      padding: 11px 14px;
-      border: none;
-      border-radius: 4px;
-      font-size: 0.95rem;
-      outline: none;
-    }
-    .search-bar-box button {
-      background-color: #22252a;
-      color: #ffffff;
-      border: 1px solid #495057;
-      padding: 0 18px;
-      border-radius: 4px;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    .search-bar-box input { flex: 1; padding: 11px 14px; border: none; border-radius: 4px; font-size: 0.95rem; outline: none; }
+    .search-bar-box button { background: #22252a; color: #fff; border: 1px solid #495057; padding: 0 18px; border-radius: 4px; font-weight: 600; cursor: pointer; }
     .recent-section { text-align: center; }
-    .recent-section h3 { font-size: 1.08rem; margin-bottom: 10px; font-weight: 600; }
-    .recent-item-title {
-      font-size: 0.93rem;
-      text-transform: uppercase;
-      min-height: 40px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 12px;
-      color: #f1f5f9;
-    }
-    .btn-green {
-      display: inline-block;
-      background-color: #4caf50;
-      color: #ffffff;
-      text-decoration: none;
-      padding: 7px 16px;
-      border-radius: 4px;
-      font-size: 0.88rem;
-      font-weight: 600;
-    }
-    .btn-green:hover { background-color: #388e3c; }
+    .recent-section h3 { font-size: 1.08rem; margin-bottom: 10px; }
+    .recent-item-title { font-size: 0.93rem; text-transform: uppercase; min-height: 40px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; color: #f1f5f9; }
+    .btn-green { display: inline-block; background: #4caf50; color: #fff; text-decoration: none; padding: 7px 16px; border-radius: 4px; font-size: 0.88rem; font-weight: 600; }
     .carousel-dots { margin-top: 14px; display: flex; justify-content: center; gap: 6px; }
-    .dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background-color: rgba(255,255,255,0.35);
-      cursor: pointer;
-    }
-    .dot.active { background-color: #ffffff; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,0.35); cursor: pointer; }
+    .dot.active { background: #fff; }
+    .bottom-layout { max-width: 1180px; margin: 25px auto; padding: 0 20px; display: grid; grid-template-columns: 3fr 1fr; gap: 22px; align-items: start; }
+    #resultados-busqueda { grid-column: 1 / -1; background: #fff; border: 1px solid #ced4da; border-radius: 4px; padding: 20px; display: none; }
+    .result-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 8px; border-bottom: 1px solid #e9ecef; }
+    .comunidades-box { position: relative; background: linear-gradient(180deg, #b0b5bc, #5a6068); border-radius: 6px; padding: 22px; overflow: hidden; }
+    .comunidades-watermark { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 420px; height: 420px; background: url('./logo%20de%20la%20universidad%20publica%20de%20el%20alto.png') center/contain no-repeat; opacity: 0.14; pointer-events: none; }
+    .comunidades-title { position: relative; z-index: 2; text-align: center; color: #fff; font-size: 1.55rem; font-weight: 700; margin-bottom: 20px; text-shadow: 1px 2px 4px rgba(0,0,0,0.65); }
+    .cards-grid { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+    .upea-card { background: linear-gradient(135deg, #d50000 0%, #7b0030 48%, #000851 100%); border: 2px solid #2b2f36; border-radius: 8px; padding: 20px 14px; text-align: center; text-decoration: none; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: space-between; min-height: 240px; box-shadow: 0 5px 12px rgba(0,0,0,0.35); transition: transform 0.25s; }
+    .upea-card:hover { transform: translateY(-5px); border-color: #38bdf8; }
+    .card-emblem { width: 80px; height: 80px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 2.3rem; margin-bottom: 12px; }
+    .upea-card h4 { font-size: 0.95rem; font-weight: 700; text-transform: uppercase; line-height: 1.35; margin-bottom: 10px; }
+    .card-badge { font-size: 0.78rem; color: #cbd5e1; background: rgba(0,0,0,0.35); padding: 4px 10px; border-radius: 12px; }
+    .sidebar { background: #eceff1; border: 1px solid #cfd8dc; border-radius: 4px; padding: 16px; }
+    .sidebar h3 { font-size: 1.1rem; color: #37474f; margin-bottom: 14px; }
+    .side-group { background: #fff; border: 1px solid #dee2e6; border-radius: 4px; margin-bottom: 16px; overflow: hidden; }
+    .side-header { background: #f8f9fa; padding: 8px 12px; font-weight: 600; font-size: 0.9rem; color: #495057; border-bottom: 1px solid #dee2e6; }
+    .side-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; font-size: 0.84rem; border-bottom: 1px solid #f1f3f5; color: #0284c7; cursor: pointer; }
+    .side-count { background: #90a4ae; color: #fff; font-size: 0.75rem; padding: 2px 8px; border-radius: 10px; font-weight: bold; }
+    footer { background: #22252a; color: #adb5bd; text-align: center; padding: 18px; margin-top: 35px; font-size: 0.88rem; border-top: 3px solid #8b0000; }
+    @media (max-width: 900px) { .top-grid, .bottom-layout { grid-template-columns: 1fr; } .hero-banner { flex-direction: column; text-align: center; } }
+  </style>
+</head>
+<body>
+  <div class="top-nav">
+    <div class="top-nav-inner">
+      <div class="nav-left">
+        <img src="./logo%20de%20la%20universidad%20publica%20de%20el%20alto.png" alt="UPEA">
+        <a href="#">🏠 Página de inicio</a>
+        <a href="#comunidades">Listar ▾</a>
+      </div>
+      <div class="nav-right">
+        <input type="text" id="topSearchInput" placeholder="Buscar en Repositorio...">
+        <button onclick="buscarArriba()">🔍</button>
+      </div>
+    </div>
+  </div>
 
-    /* 5. Sección inferior estilo UPEA: Comunidades (Tarjetas Rojo-Azul) + Barra lateral */
-    .bottom-layout {
-      max-width: 1180px;
-      margin: 25px auto;
-      padding: 0 20px;
-      display: grid;
-      grid-template-columns: 3fr 1fr;
-      gap: 22px;
-      align-items: start;
-    }
-    #resultados-busqueda {
-      grid-column: 1 / -1;
-      background: #ffffff;
-      border: 1px solid #ced4da;
-      border-radius: 4px;
-      padding: 20px;
-      display: none;
-    }
-    .result-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 8px;
-      border-bottom: 1px solid #e9ecef;
-    }
-    .result-row:last-child { border-bottom: none; }
+  <div class="hero-wrapper">
+    <div class="hero-watermark"></div>
+    <div class="hero-banner">
+      <div class="logo-frame"><img src="./logo%20upea.jpeg" alt="Psicología UPEA"></div>
+      <div class="hero-titles">
+        <h1>Repositorio Institucional</h1>
+        <h2>CARRERA DE PSICOLOGÍA • UNIVERSIDAD PÚBLICA DE EL ALTO</h2>
+        <div class="hero-domain">repositorio.psicologia.upea.alet</div>
+      </div>
+      <div class="logo-frame"><img src="./Logo%20de%20frente.jpeg" alt="ALET"></div>
+    </div>
+  </div>
 
-    .comunidades-box {
-      position: relative;
-      background: linear-gradient(180deg, #b0b5bc 0%, #5a6068 100%);
-      border-radius: 6px;
-      padding: 22px;
-      box-shadow: inset 0 2px 8px rgba(0,0,0,0.2);
-      overflow: hidden;
-    }
-    .comunidades-watermark {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 420px;
-      height: 420px;
-      background: url('./logo%20de%20la%20universidad%20publica%20de%20el%20alto.png') center/contain no-repeat;
-      opacity: 0.14;
-      pointer-events: none;
-    }
-    .comunidades-title {
-      position: relative;
-      z-index: 2;
-      text-align: center;
-      color: #ffffff;
-      font-size: 1.55rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-      margin-bottom: 20px;
-      text-shadow: 1px 2px 4px rgba(0,0,0,0.65);
-    }
-    .cards-grid {
-      position: relative;
-      z-index: 2;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 16px;
-    }
-    /* Tarjeta degrade rojo a azul marino exacto al portal UPEA */
-    .upea-card {
-      background: linear-gradient(135deg, #d50000 0%, #7b0030 48%, #000851 100%);
-      border: 2px solid #2b2f36;
-      border-radius: 8px;
-      padding: 20px 14px;
-      text-align: center;
-      text-decoration: none;
-      color: #ffffff;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 250px;
-      box-shadow: 0 5px 12px rgba(0,0,0,0.35);
-      transition: transform 0.25s, box-shadow 0.25s;
-    }
-    .upea-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 20px rgba(0,0,0,0.5);
-      border-color: #38bdf8;
-    }
-    .card-emblem {
-      width: 82px;
-      height: 82px;
-      border-radius: 50%;
-      background: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.4rem;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.4);
-      margin-bottom: 14px;
-    }
-    .upea-card h4 {
-      font-size: 0.96rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      line-height: 1.35;
-      margin-bottom: 10px;
-      text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
-    }
-    .card-badge {
-      font-size: 0.78rem;
-      color: #cbd5e1;
-      background: rgba(0,0,0,0.35);
-      padding: 4px 10px;
-      border-radius: 12px;
-    }
+  <div class="breadcrumb-bar"><div class="breadcrumb-inner">Repositorio Institucional Psicología UPEA - ALET</div></div>
 
-    /* Barra lateral derecha ("Otras opciones relacionadas") */
-    .sidebar {
-      background: #eceff1;
-      border: 1px solid #cfd8dc;
-      border-radius: 4px;
-      padding: 16px;
-    }
-    .sidebar h3 {
-      font-size: 1.15rem;
-      color: #37474f;
-      margin-bottom: 14px;
-      font-weight: 600;
-    }
-    .side-group {
-      background: #ffffff;
-      border: 1px solid #dee2e6;
-      border-radius: 4px;
-      margin-bottom: 16px;
-      overflow: hidden;
-    }
-    .side-header {
-      background: #f8f9fa;
-      padding: 8px 12px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      color: #495057;
-      border-bottom: 1px solid #dee2e6;
-    }
-    .side-item {
-      display: flex;
-      justify-content: space-between;
+  <div class="top-grid">
+    <div class="left-panel">
+      <p>El <strong>"Repositorio Institucional de Psicología - UPEA (ALET)"</strong> es un servicio gratuito y de acceso abierto a las producciones científicas, textos académicos, instrumentos psicométricos, tesis, monografías y software de la Carrera de Psicología de la Universidad Pública de El Alto, difundidos como aporte institucional ante la comunidad universitaria.</p>
+      <a href="#comunidades" class="btn-comunidades">Listar Comunidades/Colecciones</a>
+    </div>
+    <div class="right-panel">
+      <div class="search-bar-box">
+        <input type="text" id="mainSearchInput" placeholder="Buscar en el Repositorio de Psicología...">
+        <button onclick="ejecutarBusqueda()">🔍 BUSCAR</button>
+      </div>
+      <div class="recent-section">
+        <h3>PUBLICACIONES RECIENTES</h3>
+        <div class="recent-item-title" id="recentTitle">EXPLORA LAS 7 ÁREAS DE LA CARRERA DE PSICOLOGÍA</div>
+        <a href="#comunidades" id="recentBtn" class="btn-green">ver contenido</a>
+        <div class="carousel-dots" id="dotsBox"></div>
+      </div>
+    </div>
+  </div>
